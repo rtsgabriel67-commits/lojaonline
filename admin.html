@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - Ateliê Rua</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Ateliê Rua">
+        <span class="brand-mark">AR</span>
+        <span>Ateliê Rua</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação administrativa">
+        <a href="index.html">Loja</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#estoque">Estoque</a>
+      </nav>
+      <a class="cart-button" href="index.html#colecao">
+        <span>Ver loja</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="admin-section" id="admin">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Painel administrativo</p>
+            <h1 class="admin-title">Gestão da loja</h1>
+          </div>
+          <span class="admin-status">Loja online</span>
+        </div>
+
+        <div class="admin-metrics" aria-label="Resumo da loja">
+          <article>
+            <span>Faturamento</span>
+            <strong id="adminRevenue">R$ 0,00</strong>
+          </article>
+          <article>
+            <span>Pedidos</span>
+            <strong id="adminOrders">0</strong>
+          </article>
+          <article>
+            <span>Produtos</span>
+            <strong id="adminProducts">0</strong>
+          </article>
+          <article>
+            <span>Itens na sacola</span>
+            <strong id="adminCartItems">0</strong>
+          </article>
+        </div>
+
+        <div class="admin-layout">
+          <form class="admin-panel product-form" id="productForm">
+            <div>
+              <p class="eyebrow">Catálogo</p>
+              <h2 id="productFormTitle">Cadastrar produto</h2>
+            </div>
+            <input name="id" type="hidden" />
+            <label>
+              Nome do produto
+              <input name="name" type="text" placeholder="Ex: Blazer Nilo ou Tênis Aura" required />
+            </label>
+            <div class="form-row">
+              <label>
+                Categoria
+                <select name="category" required>
+                  <option value="feminino">Feminino</option>
+                  <option value="masculino">Masculino</option>
+                  <option value="unissex">Unissex</option>
+                  <option value="tenis">Tênis</option>
+                  <option value="acessorios">Acessórios</option>
+                </select>
+              </label>
+              <label>
+                Tipo
+                <select name="type" required>
+                  <option value="camisa">Camisa</option>
+                  <option value="jaqueta">Jaqueta</option>
+                  <option value="vestido">Vestido</option>
+                  <option value="calca">Calça</option>
+                  <option value="tenis">Tênis</option>
+                  <option value="acessorio">Acessório</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                Preço
+                <input name="price" type="number" min="1" step="0.01" placeholder="199.90" required />
+              </label>
+              <label>
+                Tamanhos
+                <input name="sizes" type="text" placeholder="P ao GG" required />
+              </label>
+            </div>
+            <label>
+              Foto do produto
+              <input name="photoFile" type="file" accept="image/*" />
+            </label>
+            <label>
+              Link da foto
+              <input name="image" type="url" placeholder="https://exemplo.com/foto.jpg" />
+            </label>
+            <div class="photo-preview" id="photoPreview">
+              <span>Sem foto cadastrada</span>
+            </div>
+            <div class="admin-actions">
+              <button class="checkout-button" id="saveProductButton" type="submit">Adicionar ao catálogo</button>
+              <button class="secondary-admin-button" id="cancelEditButton" type="button" hidden>Cancelar edição</button>
+            </div>
+          </form>
+
+          <div class="admin-panel" id="pedidos">
+            <div class="admin-panel-header">
+              <div>
+                <p class="eyebrow">Pedidos</p>
+                <h2>Últimas vendas</h2>
+              </div>
+              <span id="adminOrderHint">Nenhum pedido ainda</span>
+            </div>
+            <div class="admin-table" id="ordersTable" aria-live="polite"></div>
+          </div>
+
+          <div class="admin-panel inventory-panel" id="estoque">
+            <div>
+              <p class="eyebrow">Estoque</p>
+              <h2>Produtos ativos</h2>
+            </div>
+            <div class="inventory-list" id="inventoryList" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

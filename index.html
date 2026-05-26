@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ateliê Rua - Loja de Roupas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Ateliê Rua">
+        <span class="brand-mark">AR</span>
+        <span>Ateliê Rua</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#colecao">Coleção</a>
+        <a href="#editorial">Editorial</a>
+        <a href="#beneficios">Benefícios</a>
+      </nav>
+      <button class="cart-button" id="cartToggle" type="button" aria-label="Abrir carrinho">
+        <span>Carrinho</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Nova temporada</p>
+          <h1>Roupas urbanas com corte de alfaiataria e conforto real.</h1>
+          <p>
+            Peças versáteis para circular pela cidade: tecidos leves, caimento
+            preciso e detalhes que funcionam no trabalho, no jantar e no fim de semana.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#colecao">Comprar coleção</a>
+            <a class="secondary-link" href="#editorial">Ver combinações</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Modelo usando roupa da coleção">
+          <div class="look-card look-card-large">
+            <div class="look-top"></div>
+            <div class="look-bottom"></div>
+          </div>
+          <div class="look-card look-card-small">
+            <div class="fabric-swatch"></div>
+            <p>Linhas naturais, tons vivos e bases neutras.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefit-strip" id="beneficios" aria-label="Benefícios da loja">
+        <span>Frete grátis acima de R$ 399</span>
+        <span>Primeira troca sem custo</span>
+        <span>Produção em pequenos lotes</span>
+      </section>
+
+      <section class="shop-section" id="colecao">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Coleção pronta-entrega</p>
+            <h2>Escolha por categoria</h2>
+          </div>
+          <label class="search-box">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="camisa, jaqueta, vestido..." />
+          </label>
+        </div>
+
+        <div class="filters" role="list" aria-label="Filtros de produtos">
+          <button class="filter active" type="button" data-filter="todos">Todos</button>
+          <button class="filter" type="button" data-filter="feminino">Feminino</button>
+          <button class="filter" type="button" data-filter="masculino">Masculino</button>
+          <button class="filter" type="button" data-filter="unissex">Unissex</button>
+          <button class="filter" type="button" data-filter="tenis">Tênis</button>
+          <button class="filter" type="button" data-filter="acessorios">Acessórios</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="editorial" id="editorial">
+        <div class="editorial-copy">
+          <p class="eyebrow">Guia de estilo</p>
+          <h2>Monte o look em camadas</h2>
+          <p>
+            Comece por uma base respirável, adicione uma peça estruturada e finalize
+            com um acessório de textura. A coleção foi desenhada para combinar sem
+            esforço, com cores que conversam entre si.
+          </p>
+        </div>
+        <div class="outfit-board">
+          <article>
+            <span>01</span>
+            <h3>Base leve</h3>
+            <p>Algodão penteado e viscose para o dia inteiro.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Camada forte</h3>
+            <p>Jaquetas e camisas com volume controlado.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Acabamento</h3>
+            <p>Cintos, bolsas e lenços para dar assinatura ao look.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrinho de compras">
+      <div class="cart-header">
+        <div>
+          <p class="eyebrow">Sacola</p>
+          <h2>Seu carrinho</h2>
+        </div>
+        <button class="icon-button" id="cartClose" type="button" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="total-line">
+          <span>Total</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+          <label>
+            Nome completo
+            <input name="customer" type="text" placeholder="Nome da pessoa" required />
+          </label>
+          <label>
+            Rua
+            <input name="street" type="text" placeholder="Rua e número" required />
+          </label>
+          <div class="form-row">
+            <label>
+              CEP
+              <input name="zip" type="text" placeholder="00000-000" required />
+            </label>
+            <label>
+              Cidade
+              <input name="city" type="text" placeholder="Sua cidade" required />
+            </label>
+          </div>
+          <button class="checkout-button" id="checkoutButton" type="submit">Finalizar compra</button>
+        </form>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
